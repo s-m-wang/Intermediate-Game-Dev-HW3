@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7086998643847077352}
   - component: {fileID: 6390628658896530201}
   - component: {fileID: 3602887516864355822}
+  - component: {fileID: -8353785147735009274}
   m_Layer: 0
   m_Name: nest
   m_TagString: nest
@@ -162,3 +163,15 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &-8353785147735009274
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6095893252005054018}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10449496170ca4fadbcb52ae6768d70d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

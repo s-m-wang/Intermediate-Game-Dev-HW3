@@ -175,13 +175,12 @@ public class Fish : MonoBehaviour
         changeDir = true;
 
         if(touchingObj != null){ //if we're touching a game object
-            if(touchingObj.tag == "shrimp" || touchingObj.tag == "dead" ){  //and that object is tagged as food
-                Debug.Log("collision!");
+            if(touchingObj.tag == "shrimp" || touchingObj.tag == "dead"){  //and that object is tagged as food
                 hungerVal = 20; //reset our hunger
                 Destroy(touchingObj); //destroy that food
                 touchingObj = null; //empty our food tracking variable
                 target = null; //empty our movement target
-                int chance = Random.Range(0,2);
+                int chance = Random.Range(0,3);
                 if (chance == 0) { //50% chance to release waste
                      Instantiate(wastePrefab, transform.position,Quaternion.identity); //release waste after eating
                 }
@@ -227,10 +226,9 @@ public class Fish : MonoBehaviour
         //if we touch something, set the var to whatever that thing is
     }
 
-    void OnTriggerExit2D(Collider2D col){
-        if(col != null) { //if we stop touching something 
-            if(col.gameObject == touchingObj) touchingObj = null; //AND that thing is being tracked, clear the touching tracking var
-        }
+    void OnTriggerStay2D(Collider2D col){
+        if(col != null) touchingObj = col.gameObject; 
+        //if we touch something, set the var to whatever that thing is
     }
 
     float randX = 0.0f;

@@ -72,6 +72,10 @@ public class Catfish : MonoBehaviour
         //hungerText.text = hungerVal.ToString();
         //switch statement for our statement
         //cleaner way of checking the same condition
+        //keep y stagnant
+        Vector3 keepY = transform.position;
+        keepY.y = -12.615f;
+        transform.position = keepY;
         if (hungerVal < 0) {
             GameObject [] waste = GameObject.FindGameObjectsWithTag("waste");
             GameObject [] shrimpCorpse = GameObject.FindGameObjectsWithTag("dead");
@@ -124,7 +128,6 @@ public class Catfish : MonoBehaviour
     void RunIdle()
     {
         StepNeeds();
-
         if (hungerVal <= 0) {
             GameObject [] waste = GameObject.FindGameObjectsWithTag("waste");
             GameObject [] shrimpCorpse = GameObject.FindGameObjectsWithTag("dead");
@@ -147,6 +150,7 @@ public class Catfish : MonoBehaviour
 
             if (target == null)
             { //if we do not have a target to move to
+                
                 int newTarget = Random.Range(0, possibleTargets.Length);
                 if (possibleTargets[newTarget] != null) {
                     target = possibleTargets[newTarget];
@@ -156,8 +160,10 @@ public class Catfish : MonoBehaviour
             }
             else
             { 
+                //Debug.Log("Idling");
                 state = FishStates.eating;
             } 
+            //Debug.Log("Idling");
         }
         else {
             startPos = transform.position;
@@ -175,10 +181,13 @@ public class Catfish : MonoBehaviour
         transform.position = Move(); //move to food
         startPos = transform.position;
         changeDir = true;
-
-        if(touchingObj != null){ //if we're touching a game object
+        Debug.Log(touchingObj.tag);
+        if(touchingObj != null && touchingObj.transform.position == target.position){ //if we're touching a game object
+            //Debug.Log(touchingObj.tag);
             if(touchingObj.tag == "dead" || touchingObj.tag == "waste"){  //and that object is tagged as food
-                hungerVal = 20; //reset our hunger
+                //Debug.Log("Eating");
+                Debug.Log(touchingObj.tag == "dead" || touchingObj.tag == "waste");
+                hungerVal = 10f; //reset our hunger
                 Destroy(touchingObj); //destroy that food
                 touchingObj = null; //empty our food tracking variable
                 target = null; //empty our movement target
@@ -186,8 +195,11 @@ public class Catfish : MonoBehaviour
             }
         }
         else {
-            state = FishStates.idling;
+            //Debug.Log(touchingObj.tag);
+             state = FishStates.idling;
         }
+        //state = FishStates.idling;
+        //if (touchingObj != null && touchingObj.transform != target)
         
     }
 
@@ -220,11 +232,11 @@ public class Catfish : MonoBehaviour
         //if we touch something, set the var to whatever that thing is
     }
 
-    void OnTriggerExit2D(Collider2D col){
-        if(col != null) { //if we stop touching something 
-            if(col.gameObject == touchingObj) touchingObj = null; //AND that thing is being tracked, clear the touching tracking var
-        }
+    void OnTriggerStay2D(Collider2D col){
+        if(col != null) touchingObj = col.gameObject; 
+        //if we touch something, set the var to whatever that thing is
     }
+
 
     float randX = 0.0f;
     float randY = 0.0f;

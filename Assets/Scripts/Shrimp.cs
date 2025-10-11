@@ -92,6 +92,11 @@ public class Shrimp : MonoBehaviour
                 state = ShrimpStates.dying;
             }
         }
+        //dies if there's too much waste in tank:
+        GameObject[] waste = GameObject.FindGameObjectsWithTag("waste");
+        if (waste.Length > 150) {
+            state = ShrimpStates.dying;
+        }
 
         switch (state)
         {
@@ -183,7 +188,7 @@ public class Shrimp : MonoBehaviour
                 Destroy(touchingObj); //destroy that food
                 touchingObj = null; //empty our food tracking variable
                 target = null; //empty our movement target
-                int chance = Random.Range(0,2);
+                int chance = Random.Range(0,3);
                 if (chance == 0) { //50% chance to release waste
                      Instantiate(wastePrefab, transform.position,Quaternion.identity); //release waste after eating
                 }
